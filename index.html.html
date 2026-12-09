@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلباتك هنا | نموذج التطبيق</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#171717;--gold:#d4af37;--cream:#f7f1df;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f8f5eb;font-family:Tahoma,Arial,sans-serif}
+.app{max-width:430px;min-height:100vh;margin:auto;background:#101010;padding-bottom:82px;position:relative;box-shadow:0 0 35px #000}
+header{padding:18px 18px 14px;background:linear-gradient(135deg,#090909,#242016);border-bottom:1px solid #5b4817;position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:bold;color:var(--gold)}.tag{font-size:11px;color:#ddd}
+.location{margin-top:13px;color:#e8d99e;font-size:13px}
+.search{display:block;width:100%;margin-top:13px;background:#252525;border:1px solid #51431d;border-radius:12px;padding:12px;color:#fff;font:inherit;outline:none}.search:focus{border-color:var(--gold)}
+main{padding:16px}.hello{font-size:19px;font-weight:bold}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.hero{margin:16px 0;padding:20px;border-radius:18px;background:linear-gradient(120deg,#33280c,#111);border:1px solid #80651e;min-height:145px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.hero h2{margin:0;color:#f3d77a;font-size:22px}.hero p{font-size:12px;color:#eee}.hero .emoji{font-size:65px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.section-title b{font-size:17px}.section-title span{font-size:11px;color:var(--gold)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cat{color:#f8f5eb;width:100%;font-family:inherit;cursor:pointer;background:#1c1c1c;border:1px solid #39301a;border-radius:13px;text-align:center;padding:12px 4px;font-size:12px}.cat i{display:block;font-style:normal;font-size:25px;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.card{background:#1b1b1b;border:1px solid #37302a;border-radius:14px;overflow:hidden}.food{height:105px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#46351b,#17130e)}.cardbody{padding:10px}.cardbody b{font-size:13px}.cardbody p{margin:4px 0;color:#aaa;font-size:11px}.price{color:#f1d16b;font-weight:bold;font-size:13px}.add{float:left;background:var(--gold);color:#111;border:0;border-radius:8px;padding:5px 11px;font-weight:bold}
+.store{background:#1b1b1b;border:1px solid #39301a;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}.store .pic{width:70px;height:65px;border-radius:11px;background:#352817;display:grid;place-items:center;font-size:34px}.store small{color:#aaa}
+button{cursor:pointer} .primary{width:100%;background:linear-gradient(90deg,#b88d22,#f2d46e);border:0;border-radius:12px;padding:13px;color:#111;font-weight:bold;font-size:15px;margin-top:12px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;justify-content:space-around;background:#171717;border-top:1px solid #5a471b;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:0;color:#bbb;font-size:11px}nav button.active{color:var(--gold)}nav span{display:block;font-size:20px}
+.screen{display:none}.screen.active{display:block}.back{background:none;border:0;color:var(--gold);padding:5px 0;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}.empty{color:#aaa;text-align:center;padding:35px 5px}
+.qty button{background:#333;color:#fff;border:1px solid #555;border-radius:7px;padding:3px 9px}
+.track{margin:18px 0;padding:17px;background:#1b1b1b;border:1px solid #4b3b18;border-radius:14px}.step{padding:10px 0;border-bottom:1px solid #333}.step:last-child{border:0}.done{color:#f0d16c}
+.notice{font-size:11px;color:#999;text-align:center;padding:18px}
+</style></head>
+<body><div class="app">
+<header><div class="top"><div><div class="brand">🛍 طلباتك هنا</div><div class="tag">طلباتك بين إيديك</div></div><div style="font-size:25px">♙</div></div>
+<div class="location">📍 التوصيل إلى: <b>مدينة السادات</b>　⌄</div>
+<input class="search" id="globalSearch" type="search" placeholder="⌕ ابحث عن مطعم أو منتج أو متجر" aria-label="ابحث عن مطعم أو منتج أو متجر"></header>
+<main>
+<section id="home" class="screen active">
+<div class="hello">أهلاً بيك 👋</div><div class="sub">نفسك تطلب إيه النهارده؟</div>
+<div class="hero"><div><h2>كل طلباتك<br>في مكان واحد</h2><p>مطاعم • ماركت • حلويات • خدمات</p><button class="primary" style="width:auto;padding:9px 18px" onclick="show('shops')">اكتشف المتاجر</button></div><div class="emoji">🛵</div></div>
+<div class="section-title"><b>تسوق حسب القسم</b><span>عرض الكل</span></div>
+<div class="cats"><button class="cat" type="button" data-category="مطاعم"><i>🍔</i>مطاعم</button><button class="cat" type="button" data-category="سوبر ماركت"><i>🛒</i>سوبر ماركت</button><button class="cat" type="button" data-category="حلويات"><i>🍰</i>حلويات</button><button class="cat" type="button" data-category="صيدليات"><i>💊</i>صيدليات</button><button class="cat" type="button" data-category="جزارة"><i>🥩</i>جزارة</button><button class="cat" type="button" data-category="خضار وفاكهة"><i>🥬</i>خضار وفاكهة</button><button class="cat" type="button" data-category="كافيهات"><i>☕</i>كافيهات</button><button class="cat" type="button" data-category="محلات"><i>🏪</i>محلات</button></div>
+<div class="section-title"><b>متاجر مقترحة</b><span onclick="show('shops')">المزيد ←</span></div>
+<div class="store" onclick="show('restaurant')"><div class="pic">🍗</div><div><b>مطعم طلباتك هنا</b><br><small>مشويات وسندوتشات • مثال تجريبي</small><br><small>⭐ 4.8　⏱ 25–40 دقيقة</small></div></div>
+<div class="store"><div class="pic">🛒</div><div><b>سوبر ماركت السادات</b><br><small>احتياجات البيت اليومية</small><br><small>⭐ 4.6　⏱ 20–35 دقيقة</small></div></div>
+</section>
+<section id="shops" class="screen"><button class="back" onclick="show('home')">← رجوع</button><h2>كل المتاجر</h2><div class="store" onclick="show('restaurant')"><div class="pic">🍗</div><div><b>مطعم طلباتك هنا</b><br><small>مطاعم • مشويات • سندوتشات</small></div></div><div class="store"><div class="pic">🛒</div><div><b>سوبر ماركت السادات</b><br><small>بقالة ومستلزمات منزلية</small></div></div><div class="store"><div class="pic">🍰</div><div><b>حلويات المدينة</b><br><small>حلويات ومخبوزات</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية قريبة</b><br><small>منتجات صيدلية وفق التراخيص</small></div></div></section>
+<section id="restaurant" class="screen"><button class="back" onclick="show('home')">← رجوع</button><div class="hero" style="min-height:110px"><div><h2>مطعم طلباتك هنا</h2><p>مشويات وسندوتشات</p></div><div class="emoji">🍢</div></div><div class="section-title"><b>الأكثر طلبًا</b><span>أسعار تجريبية</span></div>
+<div class="cards">
+<div class="card"><div class="food">🍗</div><div class="cardbody"><b>فرخة مشوية</b><p>وجبة مشوية طازجة</p><span class="price">285 ج.م</span><button class="add" onclick="add('فرخة مشوية',285)">+</button></div></div>
+<div class="card"><div class="food">🥩</div><div class="cardbody"><b>كفتة مشوية</b><p>وجبة كفتة</p><span class="price">130 ج.م</span><button class="add" onclick="add('كفتة مشوية',130)">+</button></div></div>
+<div class="card"><div class="food">🥙</div><div class="cardbody"><b>حواوشي</b><p>حواوشي على الفحم</p><span class="price">75 ج.م</span><button class="add" onclick="add('حواوشي',75)">+</button></div></div>
+<div class="card"><div class="food">🍟</div><div class="cardbody"><b>بطاطس</b><p>بطاطس مقرمشة</p><span class="price">35 ج.م</span><button class="add" onclick="add('بطاطس',35)">+</button></div></div>
+</div><button class="primary" onclick="show('cart')">عرض السلة</button><div class="notice">الأصناف والأسعار المعروضة أمثلة لتجربة شكل التطبيق وليست قائمة أسعار معتمدة.</div></section>
+<section id="cart" class="screen"><button class="back" onclick="show('home')">← متابعة التسوق</button><h2>سلة الطلبات</h2><div id="cartItems" class="empty">السلة لسه فاضية. اختار منتجات من المتاجر.</div><div id="total"></div><button class="primary" onclick="checkout()">تأكيد الطلب التجريبي</button><div class="notice">لن يتم إرسال طلب حقيقي أو تحصيل أي مبلغ في هذا النموذج.</div></section>
+
+<section id="directory" class="screen">
+<button class="back" onclick="show('home')">← الرئيسية</button>
+<h2>دليل التجار – مدينة السادات</h2><p style="color:#aaa;font-size:12px">قائمة أولية استرشادية قابلة للتحديث بعد تأكيد بيانات كل تاجر.</p>
+<p class="sub">دليل استرشادي للمشروعات والمتاجر المحلية.</p>
+<input class="search" id="directorySearch" type="search" placeholder="⌕ ابحث عن اسم مشروع أو منطقة" aria-label="ابحث في دليل مدينة السادات">
+<div class="contact-panel" style="background:#211d12;border:1px solid #b89435;border-radius:14px;padding:14px;margin:14px 0">
+  <h3 style="margin:0 0 8px;color:#f0d16c">📞 أرقام التواصل مع قائمة التجار</h3>
+  <p style="margin:0 0 12px;color:#ddd;font-size:13px">للاستفسار والتواصل بخصوص المتاجر المدرجة في دليل مدينة السادات.</p>
+  <div style="display:grid;gap:9px">
+    <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+      <b>01030085653</b>
+      <span style="margin-right:auto;display:flex;gap:7px">
+        <a href="tel:01030085653" style="color:#f0d16c">اتصال</a>
+        <a href="https://wa.me/201030085653" target="_blank" rel="noopener" style="color:#f0d16c">واتساب</a>
+      </span>
+    </div>
+    <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+      <b>01070500272</b>
+      <span style="margin-right:auto;display:flex;gap:7px">
+        <a href="tel:01070500272" style="color:#f0d16c">اتصال</a>
+        <a href="https://wa.me/201070500272" target="_blank" rel="noopener" style="color:#f0d16c">واتساب</a>
+      </span>
+    </div>
+    <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+      <b>01090104612</b>
+      <span style="margin-right:auto;display:flex;gap:7px">
+        <a href="tel:01090104612" style="color:#f0d16c">اتصال</a>
+        <a href="https://wa.me/201090104612" target="_blank" rel="noopener" style="color:#f0d16c">واتساب</a>
+      </span>
+    </div>
+  </div>
+</div>
+
+<h3>💊 الصيدليات</h3>
+<div class="store"><div class="pic">💊</div><div><b>صيدلية د. سمر</b><br><small>شارع أبو بكر الصديق</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية د. هشام عزام</b><br><small>المنطقة السكنية الثالثة</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية د. سمعان</b><br><small>بجوار نادي المهندسين</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية مصر</b><br><small>سوق المنطقة الأولى</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية د. مينا صبري</b><br><small>شارع جمال عبد الناصر</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدليات عابدين</b><br><small>محور خدمات الحي الثاني</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدليات أورانج</b><br><small>عدة مواقع بالمدينة — يلزم تحديد الفرع</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدليات مصر د. سعيد</b><br><small>المنطقة الأولى ومحيط مستشفى هرمل</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية د. آية حمدي</b><br><small>المنطقة الثالثة</small></div></div><div class="store"><div class="pic">💊</div><div><b>صيدلية د. فريدة الجوهري</b><br><small>المنطقة الخامسة عشرة</small></div></div>
+<h3>🍽️ المطاعم والأكل</h3>
+<div class="store"><div class="pic">🍽️</div><div><b>مطعم الشامي</b><br><small>مول الشهامة</small></div></div><div class="store"><div class="pic">🍽️</div><div><b>مطعم الشامي 2</b><br><small>شارع عمرو بن العاص</small></div></div><div class="store"><div class="pic">🍽️</div><div><b>مطعم طيبة</b><br><small>شارع أبو بكر الصديق</small></div></div>
+<h3>🍰 الحلويات والمخبوزات</h3>
+<div class="store"><div class="pic">🍰</div><div><b>حلواني لاروز</b><br><small>حلويات شرقية وغربية</small></div></div><div class="store"><div class="pic">🍰</div><div><b>حلواني على بابا</b><br><small>مول السلام</small></div></div><div class="store"><div class="pic">🍰</div><div><b>مخبز المدينة الجامعية</b><br><small>مخبوزات</small></div></div>
+<h3>🛒 السوبر ماركت والكافيهات والمحلات</h3>
+<div class="store"><div class="pic">🏪</div><div><b>سوبر ماركت المشلاوي</b><br><small>المنطقة السكنية الحادية عشرة</small></div></div><div class="store"><div class="pic">🏪</div><div><b>قهوة العمدة</b><br><small>كافيه</small></div></div><div class="store"><div class="pic">🏪</div><div><b>Euphoria Lounge</b><br><small>مول سفن ستارز</small></div></div><div class="store"><div class="pic">🏪</div><div><b>آدم كافيه</b><br><small>المنطقة السكنية الثالثة</small></div></div><div class="store"><div class="pic">🏪</div><div><b>سلطانة مول</b><br><small>ملابس وتجزئة</small></div></div>
+<div class="notice">هذه قائمة أولية استرشادية وليست دليلًا موثقًا. يجب التحقق من الأسماء والعناوين وحالة التشغيل وبيانات التواصل قبل نشرها أو تفعيل الطلبات.</div>
+</section>
+<section id="tracking" class="screen"><button class="back" onclick="show('home')">← الرئيسية</button><h2>متابعة الطلب</h2><div class="track"><div style="font-size:40px;text-align:center">🛵</div><h3 style="text-align:center;color:#f0d16c">طلبك في الطريق إليك</h3><div class="step done">✓ تم استلام الطلب</div><div class="step done">✓ المتجر يجهز طلبك</div><div class="step done">✓ المندوب استلم الطلب</div><div class="step">○ جاري التوصيل</div></div><p class="sub">دي شاشة توضيحية؛ التتبع الفعلي يتطلب ربط التطبيق بنظام المندوبين والخرائط.</p></section>
+<section id="account" class="screen"><h2>حسابي</h2><div class="store"><div class="pic">👤</div><div><b>ضيفنا العزيز</b><br><small>سجّل الدخول لمتابعة طلباتك</small></div></div><button class="primary" onclick="alert('تسجيل الدخول غير مفعل في النموذج التجريبي')">تسجيل الدخول / إنشاء حساب</button><div class="row">طلباتي <span>›</span></div><div class="row">عناويني <span>›</span></div><div class="row">المساعدة والدعم <span>›</span></div></section>
+</main>
+<nav><button class="active" data-id="home" onclick="show('home')"><span>⌂</span>الرئيسية</button><button data-id="shops" onclick="show('shops')"><span>▦</span>المتاجر</button><button data-id="cart" onclick="show('cart')"><span>🛒</span>السلة <b id="count"></b></button><button data-id="directory" onclick="show('directory')"><span>📍</span>دليل السادات</button><button data-id="tracking" onclick="show('tracking')"><span>🛵</span>تتبع</button><button data-id="account" onclick="show('account')"><span>♙</span>حسابي</button></nav>
+</div>
+
+<script>
+"use strict";
+var cart = [];
+
+function show(id) {
+  var target = document.getElementById(id);
+  if (!target) return;
+  document.querySelectorAll(".screen").forEach(function (el) {
+    el.classList.toggle("active", el.id === id);
+  });
+  document.querySelectorAll("nav button[data-id]").forEach(function (btn) {
+    btn.classList.toggle("active", btn.getAttribute("data-id") === id);
+  });
+  if (id === "cart") renderCart();
+  window.scrollTo(0, 0);
+}
+
+function updateCount() {
+  var count = cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+  var badge = document.getElementById("count");
+  if (badge) badge.textContent = count ? "(" + count + ")" : "";
+}
+
+function add(name, price) {
+  var item = cart.find(function (x) { return x.name === name; });
+  if (item) item.qty += 1;
+  else cart.push({name: name, price: Number(price), qty: 1});
+  updateCount();
+  alert("اتضاف " + name + " للسلة 🛒");
+}
+
+function change(index, amount) {
+  if (!cart[index]) return;
+  cart[index].qty += amount;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  updateCount();
+  renderCart();
+}
+
+function renderCart() {
+  var list = document.getElementById("cartItems");
+  var total = document.getElementById("total");
+  if (!list || !total) return;
+  if (!cart.length) {
+    list.className = "empty";
+    list.textContent = "السلة لسه فاضية. اختار منتجات من المتاجر.";
+    total.innerHTML = "";
+    return;
+  }
+  list.className = "";
+  list.innerHTML = cart.map(function (item, i) {
+    return '<div class="row"><div><b>' + item.name + '</b><br><small>' +
+      item.price + ' ج.م</small></div><div class="qty">' +
+      '<button type="button" data-cart-index="' + i + '" data-cart-delta="-1">−</button> ' +
+      item.qty + ' <button type="button" data-cart-index="' + i +
+      '" data-cart-delta="1">+</button></div><b>' +
+      (item.price * item.qty) + ' ج.م</b></div>';
+  }).join("");
+  var sum = cart.reduce(function (s, item) { return s + item.price * item.qty; }, 0);
+  total.innerHTML = '<div class="row"><b>الإجمالي</b><b style="color:#f0d16c">' +
+    sum + ' ج.م</b></div>';
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("أضف منتجات للسلة أولًا");
+    return;
+  }
+  alert("تم تأكيد الطلب التجريبي. لن يتم إرسال طلب حقيقي.");
+  show("tracking");
+}
+
+function filterStores(input, selector) {
+  var q = input.value.trim().toLocaleLowerCase("ar");
+  document.querySelectorAll(selector).forEach(function (el) {
+    el.style.display = (!q || el.textContent.toLocaleLowerCase("ar").includes(q)) ? "" : "none";
+  });
+}
+
+document.addEventListener("click", function (event) {
+  var nav = event.target.closest("nav button[data-id]");
+  if (nav) { show(nav.getAttribute("data-id")); return; }
+
+  var category = event.target.closest("[data-category]");
+  if (category) {
+    show("directory");
+    var terms = {
+      "مطاعم": "مطعم", "سوبر ماركت": "سوبر ماركت", "حلويات": "حلواني",
+      "صيدليات": "صيدلية", "جزارة": "جزارة", "خضار وفاكهة": "خضار",
+      "كافيهات": "كافيه", "محلات": "مول"
+    };
+    var ds = document.getElementById("directorySearch");
+    if (ds) {
+      ds.value = terms[category.getAttribute("data-category")] || "";
+      filterStores(ds, "#directory .store");
+    }
+    return;
+  }
+
+  var qty = event.target.closest("[data-cart-index]");
+  if (qty) {
+    change(Number(qty.getAttribute("data-cart-index")), Number(qty.getAttribute("data-cart-delta")));
+    return;
+  }
+
+  var store = event.target.closest(".store[ data-screen], .store[data-screen]");
+  if (store) show(store.getAttribute("data-screen"));
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var globalSearch = document.getElementById("globalSearch");
+  if (globalSearch) globalSearch.addEventListener("input", function () {
+    if (globalSearch.value.trim()) {
+      show("shops");
+      filterStores(globalSearch, "#shops .store");
+    } else {
+      document.querySelectorAll("#shops .store").forEach(function (el) { el.style.display = ""; });
+    }
+  });
+
+  var directorySearch = document.getElementById("directorySearch");
+  if (directorySearch) directorySearch.addEventListener("input", function () {
+    filterStores(directorySearch, "#directory .store");
+  });
+  updateCount();
+});
+</script>
+</body></html>
